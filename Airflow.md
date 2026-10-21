@@ -1,6 +1,6 @@
 # Integração Airflow
 
-O template [ro_dou_ner_dag.py](../../integrations/airflow/ro_dou_ner_dag.py) conecta eventos INLABS ao enriquecimento sem modificar a DAG produtora do Ro-DOU.
+O template [ro_dou_ner_dag.py](https://github.com/gestaogovbr/ro-dou-ner/blob/main/integrations/airflow/ro_dou_ner_dag.py) conecta eventos INLABS ao enriquecimento sem modificar a DAG produtora do Ro-DOU.
 
 ## Preparar o runtime
 
@@ -25,18 +25,18 @@ Metadados inválidos, datas ausentes e falhas de processamento/projeção fazem 
 
 ## Configuração
 
-Use `RO_DOU_NER_DATABASE_DSN`, `RO_DOU_NER_INLABS_DSN` e OpenSearch opcional. Para híbrido, instale o extra GLiNER e forneça modo, IDs e revisões imutáveis de modelo/tokenizer conforme o [exemplo de pipeline](../../configs/pipelines/hybrid-example-v1.json).
+Use `RO_DOU_NER_DATABASE_DSN`, `RO_DOU_NER_INLABS_DSN` e OpenSearch opcional. Para híbrido, instale o extra GLiNER e forneça modo, IDs e revisões imutáveis de modelo/tokenizer conforme o [exemplo de pipeline](https://github.com/gestaogovbr/ro-dou-ner/blob/main/configs/pipelines/hybrid-example-v1.json).
 
-O template usa `Settings.from_environment()` e não recebe `--pipeline` pela CLI. Veja [Configuração](Configuracao.md) para os campos disponíveis no ambiente.
+O template usa `Settings.from_environment()` e não recebe `--pipeline` pela CLI. Veja [Configuração](Configuracao) para os campos disponíveis no ambiente.
 
 ## Verificação e limites
 
-Valide importação, metadados dos eventos e processamento de uma data em recursos de teste antes de instalar no scheduler. A importação no Airflow 3 foi registrada na [validação histórica](../../docs/validacao.md); isso não comprova implantação, execução no scheduler ou funcionamento do caminho Airflow 2.10 naquele ambiente.
+Valide importação, metadados dos eventos e processamento de uma data em recursos de teste antes de instalar no scheduler. A importação no Airflow 3 foi registrada na [validação histórica](https://github.com/gestaogovbr/ro-dou-ner/blob/main/docs/validacao.md); isso não comprova implantação, execução no scheduler ou funcionamento do caminho Airflow 2.10 naquele ambiente.
 
-O produtor permanece independente. Persistência idempotente permite repetir datas, e retries recuperam projeções a partir dos resultados salvos; veja [Operação](Operacao.md).
+O produtor permanece independente. Persistência idempotente permite repetir datas, e retries recuperam projeções a partir dos resultados salvos; veja [Operação](Operacao).
 
 ## Referência complementar
 
 - [Datasets no Airflow 2.10.1](https://airflow.apache.org/docs/apache-airflow/2.10.1/authoring-and-scheduling/datasets.html)
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

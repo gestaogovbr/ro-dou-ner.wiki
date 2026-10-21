@@ -1,6 +1,6 @@
 # Visualizador de entidades
 
-A página em [tools/preview](../../tools/preview/README.md) é uma ferramenta temporária de inspeção manual. Ela consulta a API sem executar extração e não faz parte da imagem padrão.
+A página em [tools/preview](https://github.com/gestaogovbr/ro-dou-ner/blob/main/tools/preview/README.md) é uma ferramenta temporária de inspeção manual. Ela consulta a API sem executar extração e não faz parte da imagem padrão.
 
 ## Habilitar
 
@@ -18,7 +18,7 @@ O override monta `tools/preview` somente para leitura e define `RO_DOU_NER_PREVI
 
 A interface consulta `GET /publications?page=1&page_size=10`, permite selecionar publicação, alternar tipos, navegar por páginas e abrir o documento completo em JSON.
 
-Cada item representa uma versão indexada. A publicação pode aparecer mais de uma vez; o total é de documentos do índice. Novos enriquecimentos podem alterar páginas entre requisições. A listagem exige OpenSearch configurado e índice disponível; veja [API](API.md).
+Cada item representa uma versão indexada. A publicação pode aparecer mais de uma vez; o total é de documentos do índice. Novos enriquecimentos podem alterar páginas entre requisições. A listagem exige OpenSearch configurado e índice disponível; veja [API](API).
 
 A interface usa `body_text` canônico, preserva sobreposições e converte offsets Python para pontos de código Unicode no navegador, incluindo emojis. Publicações e JSON são interpolados como texto, sem executar HTML do índice.
 
@@ -40,4 +40,4 @@ node --test tests/frontend/test_highlights.cjs
 
 Com a API ativa, confira carregamento, outra publicação, filtros, sobreposições, JSON, tamanho de página e navegação. Testes de marcações não substituem inspeção visual.
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

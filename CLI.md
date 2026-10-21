@@ -20,7 +20,7 @@ Coloque as opções globais **antes** do subcomando: `--pipeline`, `--mode`, `--
 uv run ro-dou-ner --pipeline configs/pipelines/rules-v1.json enrich-file tests/fixtures/evaluation-synthetic.jsonl --output /tmp/enrichments.jsonl
 ```
 
-Veja [Configuração](Configuracao.md) para precedência. As opções específicas do subcomando vêm depois dele.
+Veja [Configuração](Configuracao) para precedência. As opções específicas do subcomando vêm depois dele.
 
 ## Processar INLABS
 
@@ -43,7 +43,7 @@ Cada linha não vazia deve ser um objeto JSON com `publication_id`, `body_text` 
 
 `enrich-file` escreve um resultado por publicação com execução bem-sucedida. O armazenamento é temporário: use `process` para persistência durável. HTML é normalizado; offsets do resultado referem-se ao texto canônico.
 
-`benchmark` também exige `mentions` com `label`, `surface`, `start` e `end`, anotados no texto canônico. O [guia de avaliação](Extracao-e-avaliacao.md#avaliar-um-dataset) explica as métricas.
+`benchmark` também exige `mentions` com `label`, `surface`, `start` e `end`, anotados no texto canônico. O [guia de avaliação](Extracao-e-avaliacao#avaliar-um-dataset) explica as métricas.
 
 ## Saída e códigos de retorno
 
@@ -53,8 +53,8 @@ Cada linha não vazia deve ser um objeto JSON com `publication_id`, `body_text` 
 - `1`: falha de execução, processamento ou projeção; no benchmark, documentos com falha.
 - Erros de sintaxe de argumentos são tratados pelo parser argparse.
 
-Exceções capturadas no limite da CLI são emitidas em stderr como `status=failed` e `error_type`, sem a mensagem bruta do SDK. Logs distinguem publicação, etapa e tipo de erro. Consulte [Operação](Operacao.md#diagnosticar-falhas) antes de repetir o lote.
+Exceções capturadas no limite da CLI são emitidas em stderr como `status=failed` e `error_type`, sem a mensagem bruta do SDK. Logs distinguem publicação, etapa e tipo de erro. Consulte [Operação](Operacao#diagnosticar-falhas) antes de repetir o lote.
 
-Fonte: [bootstrap/cli.py](../../src/ro_dou_ner/bootstrap/cli.py).
+Fonte: [bootstrap/cli.py](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/bootstrap/cli.py).
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

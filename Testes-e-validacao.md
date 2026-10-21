@@ -49,7 +49,7 @@ O smoke verifica cobertura integral de documento longo, menções não vazias e 
 
 ## GitHub Actions
 
-O [workflow validation](../../.github/workflows/ci.yml) executa lint, formato, testes com cobertura mínima de 90% e build. Apenas nos runners efêmeros são provisionados PostgreSQL e OpenSearch de teste próprios.
+O [workflow validation](https://github.com/gestaogovbr/ro-dou-ner/blob/main/.github/workflows/ci.yml) executa lint, formato, testes com cobertura mínima de 90% e build. Apenas nos runners efêmeros são provisionados PostgreSQL e OpenSearch de teste próprios.
 
 O job de modelo roda por `workflow_dispatch` com `run_model=true`. O workflow Python não executa atualmente os testes Node do visualizador; rode-os localmente quando alterar marcações.
 
@@ -57,8 +57,8 @@ Configuração de workflow não comprova execução remota bem-sucedida. Confira
 
 ## Evidências e qualidade
 
-O [registro de 2026-10-06](../../docs/validacao.md) preserva resultados históricos e limitações do MVP. Ele não garante commits posteriores. Registre comando, ambiente, resultado, skips e itens não verificados em cada entrega.
+O [registro de 2026-10-06](https://github.com/gestaogovbr/ro-dou-ner/blob/main/docs/validacao.md) preserva resultados históricos e limitações do MVP. Ele não garante commits posteriores. Registre comando, ambiente, resultado, skips e itens não verificados em cada entrega.
 
-A avaliação disponível é sintética. Consulte [Extração e avaliação](Extracao-e-avaliacao.md) antes de interpretar métricas como qualidade.
+A avaliação disponível é sintética. Consulte [Extração e avaliação](Extracao-e-avaliacao) antes de interpretar métricas como qualidade.
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

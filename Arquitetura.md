@@ -13,7 +13,7 @@ O projeto é um monólito modular com ports and adapters. O domínio define os c
 | `adapters` | INLABS, JSONL, regras, GLiNER, PostgreSQL, OpenSearch, API e Airflow |
 | `bootstrap` | Configuração, composição, logging e CLI |
 
-A direção é `adapters → application → domain`. O [teste de arquitetura](../../tests/unit/test_architecture.py) verifica importações. A composição está em [container.py](../../src/ro_dou_ner/bootstrap/container.py).
+A direção é `adapters → application → domain`. O [teste de arquitetura](https://github.com/gestaogovbr/ro-dou-ner/blob/main/tests/unit/test_architecture.py) verifica importações. A composição está em [container.py](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/bootstrap/container.py).
 
 ## Fluxo de enriquecimento
 
@@ -26,7 +26,7 @@ A direção é `adapters → application → domain`. O [teste de arquitetura](.
 7. Menções são remapeadas, consolidadas e validadas.
 8. Resultado e sucesso são persistidos em transação; a projeção ocorre depois.
 
-O [caso de uso](../../src/ro_dou_ner/application/use_cases/enrich_publications.py) é compartilhado pela CLI e Airflow. A API consulta resultados sem iniciar extrações.
+O [caso de uso](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/application/use_cases/enrich_publications.py) é compartilhado pela CLI e Airflow. A API consulta resultados sem iniciar extrações.
 
 ## Texto e offsets
 
@@ -49,7 +49,7 @@ INLABS espelha o contrato da tabela do Ro-DOU: `inlabs:<id>`, coluna `texto` int
 | `ro_dou_ner.publication_enrichments` | Resultados JSONB únicos por publicação/revisão/pipeline |
 | `ro-dou-ner-publications-v1` | Índice padrão, uma versão por documento |
 
-O [schema SQL](../../src/ro_dou_ner/adapters/persistence/postgres/schema.sql) é inicializado explicitamente e de forma idempotente. Mudanças futuras exigem migração própria. O índice `dou` permanece independente.
+O [schema SQL](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/adapters/persistence/postgres/schema.sql) é inicializado explicitamente e de forma idempotente. Mudanças futuras exigem migração própria. O índice `dou` permanece independente.
 
 ## Identidade e proveniência
 
@@ -65,10 +65,10 @@ PostgreSQL alimenta os endpoints individuais. OpenSearch preserva versões hist�
 
 `search_entities(label, surface)` é uma capacidade do adaptador, não um endpoint HTTP: ambos os filtros devem corresponder à mesma menção nested. Não há seleção implícita da última versão na busca por entidades.
 
-Advisory locks e unicidade protegem o efeito persistido, mas não prometem exactly-once de inferência. Há conexões por operação e uma sessão adicional para o lock; pooling e dimensionamento exigem medições futuras. Consulte [Operação](Operacao.md) para recuperação e [API](API.md) para consultas.
+Advisory locks e unicidade protegem o efeito persistido, mas não prometem exactly-once de inferência. Há conexões por operação e uma sessão adicional para o lock; pooling e dimensionamento exigem medições futuras. Consulte [Operação](Operacao) para recuperação e [API](API) para consultas.
 
 ## Referências complementares
 
 - [Transações Psycopg](https://www.psycopg.org/psycopg3/docs/basic/transactions.html)
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

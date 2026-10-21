@@ -19,7 +19,7 @@ uv run ro-dou-ner enrich-file tests/fixtures/evaluation-synthetic.jsonl --output
 uv run ro-dou-ner benchmark tests/fixtures/evaluation-synthetic.jsonl --output /tmp/benchmark.json
 ```
 
-O modo padrão `rules` não baixa modelos. `enrich-file` usa um repositório em memória e exporta enriquecimentos; `benchmark` avalia as anotações sintéticas. Consulte [CLI](CLI.md) para os formatos de entrada e [Extração e avaliação](Extracao-e-avaliacao.md) para interpretar métricas.
+O modo padrão `rules` não baixa modelos. `enrich-file` usa um repositório em memória e exporta enriquecimentos; `benchmark` avalia as anotações sintéticas. Consulte [CLI](CLI) para os formatos de entrada e [Extração e avaliação](Extracao-e-avaliacao) para interpretar métricas.
 
 Os caminhos `/tmp` são exemplos para Linux/macOS. Em outro sistema, use um diretório temporário existente. Se o shell já contém variáveis `RO_DOU_NER_*`, elas continuam ativas; use um ambiente limpo para reproduzir os padrões.
 
@@ -45,6 +45,6 @@ Data e ID são exemplos; use publicações disponíveis na sua origem. `init-db`
 
 A API fica em `http://127.0.0.1:8000`, com documentação interativa em `/docs`. Confira `/health` e consulte uma publicação já enriquecida. Sem OpenSearch, os endpoints individuais continuam disponíveis, mas `GET /publications` retorna 503.
 
-Para containers, consulte [Operação](Operacao.md#executar-com-docker). Para parâmetros e precedência, consulte [Configuração](Configuracao.md).
+Para containers, consulte [Operação](Operacao#executar-com-docker). Para parâmetros e precedência, consulte [Configuração](Configuracao).
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

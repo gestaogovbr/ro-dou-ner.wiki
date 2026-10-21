@@ -1,6 +1,6 @@
 # Configuração
 
-O Ro-DOU NER recebe configuração por arquivo JSON, variáveis de ambiente e opções globais da [CLI](CLI.md). As configurações são validadas antes da execução.
+O Ro-DOU NER recebe configuração por arquivo JSON, variáveis de ambiente e opções globais da [CLI](CLI). As configurações são validadas antes da execução.
 
 ## Precedência
 
@@ -11,7 +11,7 @@ A ordem abaixo vai da menor para a maior prioridade:
 3. Variáveis de ambiente reconhecidas com valor não vazio.
 4. Opções globais da CLI fornecidas explicitamente.
 
-Variáveis vazias e opções CLI ausentes não substituem o arquivo. Não há leitura automática de `.env` pela aplicação: exporte as variáveis no shell ou use `docker compose --env-file`, conforme a [instalação](Inicio-rapido.md).
+Variáveis vazias e opções CLI ausentes não substituem o arquivo. Não há leitura automática de `.env` pela aplicação: exporte as variáveis no shell ou use `docker compose --env-file`, conforme a [instalação](Inicio-rapido).
 
 As opções globais devem aparecer **antes** do subcomando:
 
@@ -49,7 +49,7 @@ DSNs contêm credenciais. Use arquivos locais ignorados pelo Git ou o mecanismo 
 
 Classes suportadas: `PERSON`, `ORGANIZATION`, `LOCATION`, `PROCESS_NUMBER`, `IDENTIFIER`, `DATE`, `MONEY` e `LEGAL_REFERENCE`. A configuração não permite ampliar esse conjunto no MVP.
 
-O modo `rules` aplica regras ao documento inteiro. O modo `hybrid` mantém essas regras e adiciona GLiNER sobre fragmentos sobrepostos. Instale o extra `gliner` para processar ou avaliar nesse modo; consulte [Extração e avaliação](Extracao-e-avaliacao.md).
+O modo `rules` aplica regras ao documento inteiro. O modo `hybrid` mantém essas regras e adiciona GLiNER sobre fragmentos sobrepostos. Instale o extra `gliner` para processar ou avaliar nesse modo; consulte [Extração e avaliação](Extracao-e-avaliacao).
 
 ## Arquivos versionados
 
@@ -82,7 +82,7 @@ Exemplo mínimo equivalente ao pipeline de regras:
 | `RO_DOU_NER_TEST_POSTGRES_DSN` | Banco exclusivo de testes no PostgreSQL existente. |
 | `RO_DOU_NER_TEST_OPENSEARCH_URL` | OpenSearch usado pelas verificações de integração. |
 
-Essas variáveis não são campos de `Settings`. O Compose principal exige o DSN de enriquecimento, define o URL padrão do OpenSearch como `http://opensearch:9200` e publica a API em `127.0.0.1:18000`. O servidor iniciado diretamente pela CLI usa `127.0.0.1:8000` por padrão. Consulte [Operação](Operacao.md) e [Testes e validação](Testes-e-validacao.md) para o fluxo completo.
+Essas variáveis não são campos de `Settings`. O Compose principal exige o DSN de enriquecimento, define o URL padrão do OpenSearch como `http://opensearch:9200` e publica a API em `127.0.0.1:18000`. O servidor iniciado diretamente pela CLI usa `127.0.0.1:8000` por padrão. Consulte [Operação](Operacao) e [Testes e validação](Testes-e-validacao) para o fluxo completo.
 
 ## Identidade e reprodutibilidade
 
@@ -92,8 +92,8 @@ Credenciais e endereços dos serviços não entram nessa identidade. Fixar o SHA
 
 ## Referências
 
-- [`Settings` e carregador](../../src/ro_dou_ner/bootstrap/settings.py)
-- [Composição do runtime](../../src/ro_dou_ner/bootstrap/container.py)
-- [Compose principal](../../compose.yaml)
+- [`Settings` e carregador](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/bootstrap/settings.py)
+- [Composição do runtime](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/bootstrap/container.py)
+- [Compose principal](https://github.com/gestaogovbr/ro-dou-ner/blob/main/compose.yaml)
 
-[← Home](Home.md) · [CLI](CLI.md) · [API](API.md)
+[← Home](Home) · [CLI](CLI) · [API](API)

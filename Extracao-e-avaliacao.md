@@ -4,7 +4,7 @@ O pipeline oferece regras determinísticas por padrão e GLiNER opcional. Ambos 
 
 ## Taxonomia
 
-A [taxonomia `ner-v1`](../../configs/taxonomies/ner-v1.json) exige os oito labels, mesmo quando o extrator não produz todos eles.
+A [taxonomia `ner-v1`](https://github.com/gestaogovbr/ro-dou-ner/blob/main/configs/taxonomies/ner-v1.json) exige os oito labels, mesmo quando o extrator não produz todos eles.
 
 | Label | Entidade | Modo |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ A [taxonomia `ner-v1`](../../configs/taxonomies/ner-v1.json) exige os oito label
 
 Regras verificam dígitos de CPF/CNPJ e calendário das datas. Processos são reconhecidos por formato. O híbrido acrescenta pessoas, organizações e locais; regras continuam ativas no documento completo.
 
-Scores entre extratores não são probabilidades comparáveis. A consolidação dá prioridade às regras e preserva sobreposições distintas; veja [Arquitetura](Arquitetura.md#texto-e-offsets).
+Scores entre extratores não são probabilidades comparáveis. A consolidação dá prioridade às regras e preserva sobreposições distintas; veja [Arquitetura](Arquitetura#texto-e-offsets).
 
 ## Executar GLiNER
 
@@ -31,7 +31,7 @@ uv run --extra gliner ro-dou-ner --pipeline configs/pipelines/hybrid-example-v1.
 
 Mantenha `--extra gliner` em `uv run` para conservar a dependência opcional. O primeiro download exige Hugging Face e espaço para pesos. O checkpoint é **ilustrativo**, sem aprovação de qualidade no corpus de diários oficiais.
 
-O [exemplo](../../configs/pipelines/hybrid-example-v1.json) fixa commits de modelo multilíngue e tokenizer/backbone. Use IDs Hugging Face e SHAs imutáveis de 40 caracteres. Checkpoints sem tokenizer/configuração próprios exigem `tokenizer_id` e `tokenizer_revision` também fixados.
+O [exemplo](https://github.com/gestaogovbr/ro-dou-ner/blob/main/configs/pipelines/hybrid-example-v1.json) fixa commits de modelo multilíngue e tokenizer/backbone. Use IDs Hugging Face e SHAs imutáveis de 40 caracteres. Checkpoints sem tokenizer/configuração próprios exigem `tokenizer_id` e `tokenizer_revision` também fixados.
 
 Diretórios locais e fallback para artefatos remotos não fixados são rejeitados. Pesos devem ser safetensors. O adaptador suporta processadores uni-encoder inspecionados do GLiNER 0.2.29.
 
@@ -55,13 +55,13 @@ O relatório inclui precision/recall/F1 por tipo e micro/macro, cobertura, falha
 
 ## Interpretar desempenho e qualidade
 
-O [fixture](../../tests/fixtures/evaluation-synthetic.jsonl) contém cinco documentos sintéticos para verificar contratos. Ele não demonstra qualidade em publicações reais. Para aprovar checkpoint, prompts ou threshold, prepare corpus representativo anotado e compare pipelines no mesmo protocolo.
+O [fixture](https://github.com/gestaogovbr/ro-dou-ner/blob/main/tests/fixtures/evaluation-synthetic.jsonl) contém cinco documentos sintéticos para verificar contratos. Ele não demonstra qualidade em publicações reais. Para aprovar checkpoint, prompts ou threshold, prepare corpus representativo anotado e compare pipelines no mesmo protocolo.
 
 Timing inclui processamento/validação e exclui leitura do dataset. `tracemalloc` exclui alocações nativas/GPU; RSS é o pico do processo inteiro, não memória exclusiva do modelo. Memória GPU não é medida.
 
 Registre dataset/split, código, configuração, seed quando aplicável, ambiente, hardware e condições da medição. Um smoke confirma carregamento, cobertura e offsets, sem aprovar qualidade.
 
-Fonte: [evaluation.py](../../src/ro_dou_ner/application/evaluation.py). Verificação: [Testes e validação](Testes-e-validacao.md).
+Fonte: [evaluation.py](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/application/evaluation.py). Verificação: [Testes e validação](Testes-e-validacao).
 
 ## Artefatos e implementação de referência
 
@@ -69,4 +69,4 @@ Fonte: [evaluation.py](../../src/ro_dou_ner/application/evaluation.py). Verifica
 - [Checkpoint multilíngue fixado no exemplo](https://huggingface.co/urchade/gliner_multi-v2.1/tree/443d26d654e0324125a96bebd8e796c14ff2efe6)
 - [Tokenizer/backbone fixado no exemplo](https://huggingface.co/microsoft/mdeberta-v3-base/tree/a0484667b22365f84929a935b5e50a51f71f159d)
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

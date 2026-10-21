@@ -1,10 +1,10 @@
 # Operação
 
-Este guia cobre Docker, persistência e recuperação. Configure primeiro os serviços conforme [Início rápido](Inicio-rapido.md) e [Configuração](Configuracao.md).
+Este guia cobre Docker, persistência e recuperação. Configure primeiro os serviços conforme [Início rápido](Inicio-rapido) e [Configuração](Configuracao).
 
 ## Serviços compartilhados
 
-PostgreSQL e OpenSearch são reutilizados do Ro-DOU. O [Compose](../../compose.yaml) contém apenas a aplicação, sem criar backends, volumes de banco ou rede própria. A rede externa padrão é `ro-dou_default`, configurável por `RO_DOU_NER_SHARED_NETWORK`.
+PostgreSQL e OpenSearch são reutilizados do Ro-DOU. O [Compose](https://github.com/gestaogovbr/ro-dou-ner/blob/main/compose.yaml) contém apenas a aplicação, sem criar backends, volumes de banco ou rede própria. A rede externa padrão é `ro-dou_default`, configurável por `RO_DOU_NER_SHARED_NETWORK`.
 
 No host, os exemplos usam `127.0.0.1:5432` e `127.0.0.1:9200`. Na rede Docker, usam `ro-dou-postgres-1` e `opensearch`. Ajuste os nomes ao ambiente real; dentro do container, `127.0.0.1` aponta para o próprio container.
 
@@ -28,7 +28,7 @@ Para um lote manual:
 docker compose --env-file .env.docker run --rm api process --date 2026-10-06
 ```
 
-Para híbrido, defina `RO_DOU_NER_WITH_GLINER=true` e as variáveis de modelo/tokenizer em `.env.docker`, depois refaça o build. Essa variável controla o build do Compose, não o modo em runtime. Veja [Extração e avaliação](Extracao-e-avaliacao.md).
+Para híbrido, defina `RO_DOU_NER_WITH_GLINER=true` e as variáveis de modelo/tokenizer em `.env.docker`, depois refaça o build. Essa variável controla o build do Compose, não o modo em runtime. Veja [Extração e avaliação](Extracao-e-avaliacao).
 
 Build direto, quando necessário:
 
@@ -37,7 +37,7 @@ docker build -t ro-dou-ner .
 docker build --build-arg WITH_GLINER=true -t ro-dou-ner:hybrid .
 ```
 
-A imagem usa usuário não root e recebe configuração por ambiente ou arquivo montado. Arquivos `.env` não devem entrar na imagem. O visualizador exige o [override específico](Visualizador.md).
+A imagem usa usuário não root e recebe configuração por ambiente ou arquivo montado. Arquivos `.env` não devem entrar na imagem. O visualizador exige o [override específico](Visualizador).
 
 ## Idempotência e tentativas
 
@@ -82,4 +82,4 @@ A API é somente de leitura e não implementa autenticação. Autenticação, au
 
 `init-db` não substitui migrações ou reindexação. Backup, retenção, capacidade e acesso pertencem à operação dos serviços compartilhados.
 
-[← Página inicial](Home.md)
+[← Página inicial](Home)

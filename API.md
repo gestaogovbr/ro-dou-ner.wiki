@@ -1,10 +1,10 @@
 # API de consulta
 
-A API FastAPI consulta enriquecimentos concluídos no PostgreSQL e versões indexadas no OpenSearch. O processamento é executado pela [CLI](CLI.md) ou pela integração de orquestração; não há endpoint de escrita ou de disparo de enriquecimento.
+A API FastAPI consulta enriquecimentos concluídos no PostgreSQL e versões indexadas no OpenSearch. O processamento é executado pela [CLI](CLI) ou pela integração de orquestração; não há endpoint de escrita ou de disparo de enriquecimento.
 
 ## Iniciar o servidor
 
-Configure `RO_DOU_NER_DATABASE_DSN` e inicialize o esquema conforme [Início rápido](Inicio-rapido.md). Para listar documentos, configure também `RO_DOU_NER_OPENSEARCH_URL` e inicialize o índice.
+Configure `RO_DOU_NER_DATABASE_DSN` e inicialize o esquema conforme [Início rápido](Inicio-rapido). Para listar documentos, configure também `RO_DOU_NER_OPENSEARCH_URL` e inicialize o índice.
 
 ```bash
 uv run ro-dou-ner serve --host 127.0.0.1 --port 8000
@@ -124,7 +124,7 @@ A resposta contém `publication_id`, `source_revision`, `pipeline_version` e `me
 | `score` | Pontuação do extrator, entre 0 e 1, ou `null`. |
 | `extractor` | Extrator responsável, como `rules` ou `gliner`. |
 
-Os offsets satisfazem `body_text[start:end] == surface`. Eles se referem ao texto preparado, não aos bytes nem ao HTML original. Menções aninhadas e sobrepostas podem coexistir; o pipeline consolida duplicatas com a mesma classe e os mesmos offsets. Consulte [Extração e avaliação](Extracao-e-avaliacao.md).
+Os offsets satisfazem `body_text[start:end] == surface`. Eles se referem ao texto preparado, não aos bytes nem ao HTML original. Menções aninhadas e sobrepostas podem coexistir; o pipeline consolida duplicatas com a mesma classe e os mesmos offsets. Consulte [Extração e avaliação](Extracao-e-avaliacao).
 
 ## Erros
 
@@ -141,13 +141,13 @@ As exceções dos serviços são traduzidas para mensagens fixas; seus detalhes 
 
 ## Visualizador temporário
 
-Quando `RO_DOU_NER_PREVIEW_DIRECTORY` aponta para um diretório com `index.html`, a aplicação também serve `/preview` e os arquivos em `/preview-assets`. `/preview` usa `Cache-Control: no-store` e não aparece no OpenAPI. Sem essa configuração, essas rotas não são registradas. Consulte [Visualizador de entidades](Visualizador.md).
+Quando `RO_DOU_NER_PREVIEW_DIRECTORY` aponta para um diretório com `index.html`, a aplicação também serve `/preview` e os arquivos em `/preview-assets`. `/preview` usa `Cache-Control: no-store` e não aparece no OpenAPI. Sem essa configuração, essas rotas não são registradas. Consulte [Visualizador de entidades](Visualizador).
 
 ## Referências
 
-- [Rotas FastAPI](../../src/ro_dou_ner/adapters/api/app.py)
-- [Leitor OpenSearch](../../src/ro_dou_ner/adapters/search/opensearch/reader.py)
-- [DTO de paginação](../../src/ro_dou_ner/application/dto/publication_page.py)
-- [Contrato de enriquecimento](../../src/ro_dou_ner/domain/enrichment.py)
+- [Rotas FastAPI](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/adapters/api/app.py)
+- [Leitor OpenSearch](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/adapters/search/opensearch/reader.py)
+- [DTO de paginação](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/application/dto/publication_page.py)
+- [Contrato de enriquecimento](https://github.com/gestaogovbr/ro-dou-ner/blob/main/src/ro_dou_ner/domain/enrichment.py)
 
-[← Home](Home.md) · [Configuração](Configuracao.md) · [CLI](CLI.md)
+[← Home](Home) · [Configuração](Configuracao) · [CLI](CLI)
